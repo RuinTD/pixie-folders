@@ -1,8 +1,19 @@
-import Color, { ColorTypes } from "colorjs.io";
+import Color, { type ColorTypes } from "colorjs.io";
 import { mapAsync } from "es-toolkit/array";
 import sharp from "sharp";
 
-export function getMetrics(vert: boolean, size: number, sizes: number[]) {
+export interface Metric {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export function getMetrics(
+  vert: boolean,
+  size: number,
+  sizes: number[],
+): Metric[] {
   // Convert percentages to pixels
   const total = sizes.reduce((a, b) => a + b, 0);
   const sections = sizes.map((v) => Math.round(size * (v / total)));
@@ -25,7 +36,7 @@ export function getMetrics(vert: boolean, size: number, sizes: number[]) {
   });
 }
 
-async function addPadding(buffer: Buffer, padding: number) {
+async function addPadding(buffer: Buffer, padding: number): Promise<Buffer> {
   if (padding === 0) return buffer;
   return await sharp(buffer)
     .extend({
@@ -38,7 +49,11 @@ async function addPadding(buffer: Buffer, padding: number) {
     .toBuffer();
 }
 
-export async function stackImages(images: Buffer[], vert = false, padding = 0) {
+export async function stackImages(
+  images: Buffer[],
+  vert = false,
+  padding = 0,
+): Promise<Buffer> {
   if (padding > 0)
     images = await Promise.all(images.map((i) => addPadding(i, padding)));
 
@@ -77,7 +92,7 @@ export async function stackImages(images: Buffer[], vert = false, padding = 0) {
 export async function composeSections(
   layers: { buffer: Buffer; size: number }[],
   vert = false,
-) {
+): Promise<Buffer> {
   const size = (await sharp(layers[0]!.buffer).metadata()).width!;
   const metrics = getMetrics(
     vert,
@@ -93,10 +108,10 @@ export async function composeSections(
   return await stackImages(parts, vert);
 }
 
-export function colorToHex(color: ColorTypes) {
+export function colorToHex(color: ColorTypes): string {
   return new Color(color).toString({ format: "hex" });
 }
 
-export function darkenColor(color: ColorTypes) {
+export function darkenColor(color: ColorTypes): string {
   return colorToHex(new Color(color).darken(0.2));
 }

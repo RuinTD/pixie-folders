@@ -1,4 +1,4 @@
-import { ColorTypes } from "colorjs.io";
+import type { ColorTypes } from "colorjs.io";
 import pMemoize from "p-memoize";
 import { colorToHex, darkenColor } from "./helpers.ts";
 import { svgToPng } from "./image.ts";
@@ -15,19 +15,20 @@ export const PixieColor = {
   Black: "#2A2A2A",
 } as const;
 
-async function _getBasePixieFolder(style: PixieStyle) {
+async function _getBasePixieFolder(style: PixieStyle): Promise<string> {
   const filename = `Pixie Folders ${style}.svg`;
   const url = `https://github.com/genesistoxical/pixie-folders/raw/refs/heads/main/folders/svg/${filename}`;
   return await fetch(url).then((data) => data.text());
 }
-const getBasePixieFolder = pMemoize(_getBasePixieFolder);
+const getBasePixieFolder: typeof _getBasePixieFolder =
+  pMemoize(_getBasePixieFolder);
 
 async function _getPixieFolder(
   fgColor: ColorTypes = PixieColor.Salmon,
   bgColor: ColorTypes = fgColor,
   style: PixieStyle = "N1",
   size = 256,
-) {
+): Promise<Buffer> {
   fgColor = colorToHex(fgColor);
   bgColor = colorToHex(bgColor);
 
@@ -42,14 +43,15 @@ async function _getPixieFolder(
     })
     .then((v) => svgToPng(v, size));
 }
-export const getPixieFolder = pMemoize(_getPixieFolder, {
-  cacheKey: (args) => JSON.stringify(args),
-});
+export const getPixieFolder: typeof _getPixieFolder = pMemoize(
+  _getPixieFolder,
+  { cacheKey: (args) => JSON.stringify(args) },
+);
 
 export async function getFolderDarkBG(
   color: ColorTypes = PixieColor.Salmon,
   style: PixieStyle = "N1",
   size = 256,
-) {
+): Promise<Buffer> {
   return await getPixieFolder(color, darkenColor(color), style, size);
 }

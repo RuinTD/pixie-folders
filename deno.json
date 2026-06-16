@@ -1,4 +1,7 @@
 {
+  "name": "@ruintd/pixie-folders",
+  "version": "0.0.1",
+  "license": "MIT",
   "exports": {
     "./helpers": "./helpers.ts",
     "./image": "./image.ts",
