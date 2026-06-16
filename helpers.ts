@@ -1,5 +1,6 @@
 import Color, { type ColorTypes } from "colorjs.io";
 import { mapAsync } from "es-toolkit/array";
+import type { Buffer } from "node:buffer";
 import sharp from "sharp";
 
 export interface Metric {

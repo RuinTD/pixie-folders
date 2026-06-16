@@ -1,4 +1,5 @@
 import type { ColorTypes } from "colorjs.io";
+import type { Buffer } from "node:buffer";
 import pMemoize from "p-memoize";
 import { colorToHex, darkenColor } from "./helpers.ts";
 import { svgToPng } from "./image.ts";
