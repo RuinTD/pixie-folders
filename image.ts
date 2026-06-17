@@ -5,7 +5,6 @@ import sharp from "sharp";
 import { encode as encodeIco } from "sharp-ico";
 
 async function _svgToPng(svg: string, size = 256): Promise<Buffer> {
-  // $.log("svgToPng", svg);
   return await sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
 }
 export const svgToPng: typeof _svgToPng = pMemoize(_svgToPng, {
