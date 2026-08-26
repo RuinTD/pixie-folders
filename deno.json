@@ -1,6 +1,6 @@
 {
   "name": "@ruintd/pixie-folders",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "exports": {
     "./helpers": "./helpers.ts",
@@ -8,7 +8,8 @@
     "./pixie": "./pixie.ts"
   },
   "imports": {
-    "@ctrl/tinycolor": "npm:@ctrl/tinycolor@^4.2.0",
+    "@types/chroma-js": "npm:@types/chroma-js@^3.1.2",
+    "chroma-js": "npm:chroma-js@^3.2.0",
     "es-toolkit": "npm:es-toolkit@^1.51.0",
     "p-memoize": "npm:p-memoize@^8.0.0",
     "sharp": "npm:sharp@^0.35.3",

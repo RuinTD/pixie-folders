@@ -1,4 +1,3 @@
-import type { ColorInput } from "@ctrl/tinycolor";
 import type { Buffer } from "node:buffer";
 import pMemoize from "p-memoize";
 import { colorToHex, darkenColor } from "./helpers.ts";
@@ -131,8 +130,8 @@ export const PixieColor = {
 } as const;
 
 async function _getPixieFolder(
-  fgColor: ColorInput = PixieColor.Salmon,
-  bgColor: ColorInput = fgColor,
+  fgColor: string = PixieColor.Salmon,
+  bgColor: string = fgColor,
   style: PixieStyle = "N1",
   size = 256,
 ): Promise<Buffer> {
@@ -148,7 +147,7 @@ export const getPixieFolder: typeof _getPixieFolder = pMemoize(
 );
 
 export async function getFolderDarkBG(
-  color: ColorInput = PixieColor.Salmon,
+  color: string = PixieColor.Salmon,
   style: PixieStyle = "N1",
   size = 256,
 ): Promise<Buffer> {

@@ -2,7 +2,7 @@
 import { mapAsync } from "es-toolkit/array";
 import type { Buffer } from "node:buffer";
 import sharp from "sharp";
-import { TinyColor, type ColorInput } from "@ctrl/tinycolor";
+import chroma from "chroma-js";
 
 export interface Metric {
   left: number;
@@ -110,10 +110,10 @@ export async function composeSections(
   return await stackImages(parts, vert);
 }
 
-export function colorToHex(color: ColorInput): string {
-  return new TinyColor(color).toHexString();
+export function colorToHex(color: string): string {
+  return chroma(color).hex();
 }
 
-export function darkenColor(color: ColorInput): string {
-  return colorToHex(new TinyColor(color).shade(20));
+export function darkenColor(color: string): string {
+  return chroma(color).shade().hex();
 }

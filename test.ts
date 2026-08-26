@@ -4,14 +4,14 @@ import { getPixieFolder, PixieColor } from "./pixie.ts";
 // import sharp from "sharp";
 import pMap from "npm:p-map";
 import { stackImages } from "./helpers.ts";
-import { TinyColor } from "@ctrl/tinycolor";
+import chroma, { type Color } from "chroma-js";
 
-async function row(fn: (color: TinyColor) => TinyColor) {
+async function row(fn: (color: Color) => Color) {
   return await stackImages(
-    await pMap(
-      colors,
-      async (color) => await getPixieFolder(color, fn(new TinyColor(color))),
-    ),
+    await pMap(colors, async (color) => {
+      const bg = fn(chroma(color)).hex();
+      return await getPixieFolder(color, bg);
+    }),
   );
 }
 
@@ -27,8 +27,9 @@ $.path("test.png").write(
       // await row((color) => color.darken(20).desaturate(20)),
       // await row((color) => color.desaturate().shade()),
       // await row((color) => color.shade(20).desaturate(20)),
-      await row((color) => color.darken(20)),
-      await row((color) => color.shade(20)),
+      // await row((color) => color.darken(20)),
+      // await row((color) => color.shade(20)),
+      await row((color) => color.shade()),
       // await row((color) => color.desaturate(20).shade(20)),
       // await row((color) => color.desaturate(10).shade(20)),
       // await row((color) => color.lighten(20).desaturate(20)),
