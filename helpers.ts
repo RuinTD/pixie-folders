@@ -111,9 +111,9 @@ export async function composeSections(
 }
 
 export function colorToHex(color: ColorInput): string {
-  return new TinyColor(color).toHex();
+  return new TinyColor(color).toHexString();
 }
 
 export function darkenColor(color: ColorInput): string {
-  return colorToHex(new TinyColor(color).darken(0.2));
+  return colorToHex(new TinyColor(color).shade(20));
 }
