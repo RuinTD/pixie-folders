@@ -1,7 +1,8 @@
-import Color, { type ColorTypes } from "colorjs.io";
+// import Color, { type ColorTypes } from "colorjs.io";
 import { mapAsync } from "es-toolkit/array";
 import type { Buffer } from "node:buffer";
 import sharp from "sharp";
+import { TinyColor, type ColorInput } from "@ctrl/tinycolor";
 
 export interface Metric {
   left: number;
@@ -109,10 +110,10 @@ export async function composeSections(
   return await stackImages(parts, vert);
 }
 
-export function colorToHex(color: ColorTypes): string {
-  return new Color(color).toString({ format: "hex" });
+export function colorToHex(color: ColorInput): string {
+  return new TinyColor(color).toHex();
 }
 
-export function darkenColor(color: ColorTypes): string {
-  return colorToHex(new Color(color).darken(0.2));
+export function darkenColor(color: ColorInput): string {
+  return colorToHex(new TinyColor(color).darken(0.2));
 }
